@@ -1,177 +1,145 @@
 # TeenTigada — तीन तिगाडा
 
 > **"Teen tigada, kaam banaya."**  
-> A three-agent AI Event Planner where **Mastermind**, **Workhorse**, and **Devil's Advocate** collaborate to produce verified schedules, INR budgets, checklists, disaster stress tests, and execution tools for Indian events.
+> A three-agent AI Event Planner where **Mastermind**, **Workhorse**, and **Devil's Advocate** collaborate to deliver verified schedules, INR budgets, checklists, and live execution tools for Indian events.
+
+**Live Deployment:** [https://teentighada-repo.vercel.app/](https://teentighada-repo.vercel.app/)
 
 ---
 
-## 1. Project Overview
+## 1. Project Overview & Problem Statement
 
-**TeenTigada** is a full-stack AI event operations studio built with React, TypeScript, Express, and the Google GenAI SDK (`@google/genai`). Instead of relying on a single unverified LLM response, TeenTigada simulates a coordinated three-specialist team—**Mastermind** (strategist), **Workhorse** (operations builder), and **Devil's Advocate** (risk & compliance auditor)—paired with deterministic code verification to plan college fests, workshops, birthday parties, weddings, and community events in under 20 seconds.
+**TeenTigada** is a full-stack AI event operations studio powered by three specialized Gemini agents (**Mastermind**, **Workhorse**, and **Devil's Advocate**) backed by deterministic verification code.
 
----
-
-## 2. Problem Statement
-
-Organizing live events—especially student fests, community gatherings, and tight-budget celebrations in India—breaks down in predictable ways:
-
-- **Fragile single-prompt plans:** Standard AI generators often produce budgets whose categories fail to sum to the cap, overlapping schedule slots, or checklist deadlines scheduled *after* the event date.
-- **Hidden local compliance gaps:** Organizers frequently overlook 10:00 PM outdoor loudspeaker curfews, college/police/fire NOCs, monsoon rain fallbacks, inverter/DG power backups, drinking water quantities, and first-aid kits.
-- **No execution or day-of tooling:** Once a draft plan exists, hosts still have to write vendor RFQs, draft sponsor decks, track live receipts against estimates, script an emcee run-of-show, build invites, and scramble when schedules slip by 30+ minutes on event day.
-- **Broken exports in embedded environments:** Browser `window.print()` flows often fail inside hosted iframes.
+### Problem Statement
+Planning events in India—from ₹15,000 college fests to workshops, birthdays, and wedding functions—commonly breaks down due to:
+- **Unverified AI math & timelines:** Single-prompt planners frequently return budgets that overshoot caps or fail to sum to 100%, overlapping schedule slots, and task deadlines falling *after* the event date.
+- **Missed local compliance & safety basics:** Organizers often overlook 10:00 PM outdoor loudspeaker curfews, college/police/fire NOCs, monsoon rain backups, drinking water quantities, first-aid kits, and inverter/generator power backups.
+- **Fragmented day-of execution:** Teams still juggle scattered spreadsheets for vendor RFQs, sponsor tiers, live expense tracking, emcee cues, guest invites, and schedule delays.
 
 ---
 
-## 3. Proposed Solution
+## 2. Our Solution & Target Users
 
-TeenTigada solves these issues with a **Hybrid Multi-Agent + Deterministic Verification Architecture**:
+### Solution
+TeenTigada pairs a **fast multi-agent SSE workflow** with **deterministic verification**:
+1. **Mastermind** breaks the event brief into 4–5 focused execution workstreams.
+2. **Workhorse** generates the complete schedule, INR budget split (`min` / `likely` / `max` / `%`), and volunteer checklist in a single pass, streaming a progressive draft immediately.
+3. **Deterministic Code Checks & Schema Validators** run before AI auditing to catch overspends, overlapping times, late deadlines, missing 10% contingency reserves, and India-specific risks.
+4. **Devil's Advocate** audits the plan alongside code-check findings and routes any issues back to Workhorse (up to 2 rounds). Only plans passing Devil's Advocate approval, code checks, and schema validation earn the **Plan Verified** badge.
+5. **Lazy-Loaded Execution Suite & Client-Side Exports:** Secondary simulators and organizer tools run on demand, cache in memory, and export client-side (PDF, `.ics` calendars, `.csv`, and QR PNG invites).
 
-1. **Multi-Agent Team Collaboration:**
-   - **Mastermind** decomposes the event brief into 4–5 focused execution workstreams.
-   - **Workhorse** builds the complete **Schedule**, **INR Budget Split**, and **Volunteer Checklist** in a single structured JSON call.
-   - **Isomorphic Code Verifier** deterministically validates budget sums, `min <= likely <= max` bounds, 10% contingency reserves, time-slot overlaps, post-event deadlines, and Indian contextual risks (monsoon, exam windows, festival surges, 10 PM sound curfew, power backup, hydration/safety).
-   - **Devil's Advocate** audits the draft alongside the deterministic code-check findings and either approves or triggers targeted Workhorse revisions (up to 2 rounds).
-2. **Strict Quality Gate:** A plan receives the **Plan Verified** stamp only when Devil's Advocate approves, deterministic code checks pass, and strict schema validation succeeds for all agent outputs.
-3. **Sub-20s Streaming & Lazy Execution:** Results stream progressively over Server-Sent Events (SSE) while secondary simulations and organizer tools run strictly on demand and cache in memory.
-4. **Iframe-Safe Client Exports:** PDF, `.ics` calendars (with `VALARM` reminders), `.csv` checklists, and PNG QR invite cards are generated 100% client-side using Blob URLs.
-
----
-
-## 4. Key Features
-
-### Core Multi-Agent Planner
-- **Validated Event Brief + Instant Sample Mode:** Supports College Fest, Workshop, Birthday Party, Wedding Function, and Other, with an instant 150-guest / ₹15,000 Pune College Fest sample plan and 1-click **Generate live** trigger.
-- **Live Agent Activity Feed & Plan Diff:** Real-time SSE progress stepper, animated agent SVG avatars, issue appeal debates (**Appeal Modal**), and side-by-side **Plan Diff** comparing Draft 1 vs Final.
-- **Plan Health Dashboard:** Default post-generation landing view with 5 visual gauges (*Quality Gate*, *Budget Health*, *Resilience Score*, *Guest Happiness*, *Readiness %*) and **Top 3 things to fix next** with 1-click navigation.
-
-### Stress Tests & Simulators (Lazy-Loaded)
-- **Agent Court:** Prosecutor (Devil's Advocate) vs Defense (Workhorse) trial with Judge (Mastermind) verdict and 1-click plea checklist fixes.
-- **Murphy Mode:** Tests the plan against heavy rain, vendor cancellation, +40% guest surge, and peak power cuts—plus 1-click disaster patching.
-- **Guest Personas:** Evaluates guest experience across 5 archetypes (strict vegetarian, mobility needs, late arriver, young/student guest, VIP/parent) with 1-click fixes.
-- **Crowd Energy & Queue Curve:** SVG curve modeling audience energy vs entry/food queue pressure across every time slot.
-- **Tomorrow's Headline:** Pre-mortem front-page newspaper article highlighting plausible failures and the safeguards preventing them.
-- **Budget Tug-of-War & Swap Market:** Interactive 10%–30% budget-cut simulation ranked by a Regret Meter, plus Cheaper / Same / Premium Indian vendor swaps.
-
-### Event Execution & Share Toolkit
-- **Vendor Quote Kit:** WhatsApp & Email RFQs per category plus an interactive 3-vendor **Best Value** quote comparator.
-- **Sponsor Pitch Builder:** Bronze / Silver / Gold INR tiers, copyable pitch email, and an interactive **Funds Raised vs Gap** progress bar.
-- **Live Spend Tracker:** Enter actual INR receipts against planned budgets with red overspend flags and 1-click AI category rebalancing.
-- **T-Minus Countdown Board:** Live countdown timer, T-14 / T-7 / T-1 / Event Day milestone buckets, critical-path filter, and `.ics` download with `VALARM` reminders.
-- **Emcee Script & Presenter Mode:** Minute-by-minute host script with a full-screen, high-contrast teleprompter and keyboard cue navigation.
-- **Invite Studio:** Generates invites in *Fun*, *Formal*, or *Hype* tones across *English*, *Hinglish*, and *Marathi*, rendered onto a themed card with a client-side QR code and PNG download.
-- **Safety & Accessibility Pack:** Editable emergency contacts, crowd control choke-points, fire/medical protocols, and an interactive accessibility checklist.
-- **Volunteer Run-Sheets:** Translated schedules and task lists in English, Hinglish, and Marathi.
-- **Plan Library & Side-by-Side Compare:** Save, rename, duplicate, delete, export/import JSON backups, and compare any two saved plans side by side.
-
-### Themes, Resilience & Built-In Self-Test
-- **6 CSS-Variable Themes (Light & Dark):** *Classic Trio*, *Midnight Neon*, *Sunset Mela*, *Paper & Ink*, *Forest Calm*, and *Retro Arcade*—all WCAG `>= 4.5:1` contrast compliant, plus **Auto-theme** matching the event type (while preserving fixed brand colors on the SVG logo).
-- **8-Point Self-Test & Health Check:** Accessible from the header health dot, footer **Run Self-Test** button, or `?selftest=1` URL parameter—verifies Gemini API connectivity, dirty/clean code checks, schema validation & malformed JSON repair, PDF/ICS/CSV export integrity, safe storage fallback, library serialization, 12-variant WCAG contrast, and server health.
-- **Resilience & Accessibility:** Per-section React Error Boundaries, `prefers-reduced-motion` support, and keyboard shortcuts (`G` Generate, `T` Theme Picker, `S` Self-Test, `?` Help Overlay).
+### Target Users
+- **College Fest & Student Club Committees** working with tight per-guest INR budgets and campus NOC rules.
+- **Workshop, Meetup & Hackathon Organizers** coordinating speakers, power/AV, and schedules.
+- **Birthday, Wedding Function & Community Hosts** managing vendors, catering counts, guest accessibility, and multilingual volunteer teams.
 
 ---
 
-## 5. Technology Stack
+## 3. Key Features & Functionality
 
-| Layer | Technologies |
+- **Core Planner & Verification:** Validated event brief + instant 150-guest ₹15,000 Pune college fest sample (`Sample plan` / `Generate live`), live SSE agent activity feed, issue appeal debates (**Appeal Modal**), and Draft 1 vs Final **Plan Diff**.
+- **Plan Health Dashboard:** Default post-generation overview displaying 5 gauges (*Quality Gate*, *Budget Health*, *Resilience Score*, *Guest Happiness*, *Readiness %*) and **Top 3 things to fix next**.
+- **Stress Tests & Simulators (Lazy-Loaded):**
+  - **Agent Court** (prosecutor vs defense trial + 1-click plea checklist fixes)
+  - **Murphy Mode** (rain, vendor drop-out, +40% guest surge, power cut + 1-click patch)
+  - **Guest Personas** (5 guest archetypes + 1-click schedule/checklist fixes)
+  - **Crowd Energy & Queue Curve** (SVG energy vs bottleneck chart)
+  - **Tomorrow's Headline** (pre-mortem broadsheet + prevention checklist)
+  - **Budget Tug-of-War** (10–30% cut simulator with Regret Meter) & **Swap Market** (cheaper/same/premium vendor swaps)
+  - **Live Day Mode** (re-time remaining schedule slots around +15/+30/+45/+60 min delays while protecting the 10 PM curfew)
+- **Event Toolkit & Share Studio:**
+  - **Vendor Quote Kit** (WhatsApp & Email RFQs + 3-vendor Best Value comparator)
+  - **Sponsor Pitch Builder** (Bronze/Silver/Gold INR tiers, pitch email & Funds Raised vs Gap bar)
+  - **Live Spend Tracker** (actual INR expense logging with overspend flags & AI category rebalance)
+  - **T-Minus Countdown Board** (T-14 / T-7 / T-1 / Event Day buckets, critical blockers & `.ics` with `VALARM` reminders)
+  - **Emcee Script & Presenter Mode** (spoken cues + full-screen high-contrast teleprompter)
+  - **Invite Studio** (*Fun* / *Formal* / *Hype* in *English* / *Hinglish* / *Marathi* + client-side QR PNG card download)
+  - **Safety & Accessibility Pack** (editable emergency contacts, crowd choke-points, fire/medical plan & checklist)
+  - **Volunteer Run-Sheets** (English / Hinglish / Marathi) & **Plan Library** (save, rename, duplicate, export/import JSON & side-by-side 2-plan comparison)
+- **Themes, Exports & Self-Test:**
+  - 6 WCAG-checked Light/Dark CSS-variable themes (*Classic Trio*, *Midnight Neon*, *Sunset Mela*, *Paper & Ink*, *Forest Calm*, *Retro Arcade*) + *Auto-theme*, keeping the SVG logo colors fixed.
+  - Client-side **PDF** (`jsPDF` + `autoTable`), **Calendar (`.ics`)**, **Checklist (`.csv`)**, text copy, and printable fallback.
+  - **8-Point Self-Test & Health Check** (`Run Self-Test` footer button, header health dot, or `?selftest=1`), per-section React Error Boundaries, and keyboard shortcuts (`G` Generate, `T` Theme Picker, `S` Self-Test, `?` Help).
+
+---
+
+## 4. Technologies & Tools Used
+
+| Category | Stack |
 | --- | --- |
-| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide Icons, `canvas-confetti`, `motion` |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React, `canvas-confetti`, `motion` |
 | **Backend** | Node.js 22, Express 4, Server-Sent Events (SSE), `dotenv`, `tsx` |
-| **AI & Models** | Google GenAI SDK (`@google/genai` v3.8) — `gemini-3.1-flash-lite` (Mastermind, Workhorse & fast lazy tools, minimal thinking) & `gemini-4-hydrogen` (Devil's Advocate & deep audits, low thinking) |
-| **Client Exports & Utilities** | `jspdf`, `jspdf-autotable` (PDF), `qrcode` + HTML Canvas (QR & PNG invites), RFC 5545 `.ics` & UTF-8 `.csv` generators |
-| **Verification & Quality** | Isomorphic deterministic math/timing/India-rules engine (`src/utils/planChecks.ts`), strict JSON schema validators, and browser Self-Test suite |
+| **AI & Models** | Google GenAI SDK (`@google/genai` `^3.8.0`) — `gemini-3.1-flash-lite` (Mastermind, Workhorse & fast tools) and `gemini-4-hydrogen` (Devil's Advocate & audits) |
+| **Exports & QR** | `jspdf`, `jspdf-autotable`, `qrcode`, HTML Canvas (PNG invite cards), RFC 5545 `.ics` & UTF-8 `.csv` |
+| **Verification** | Isomorphic deterministic math/timing/India-compliance engine (`src/utils/planChecks.ts`), strict schema validators, browser Self-Test suite |
 
 ---
 
-## 6. How the Application Works
-
-```
-  [EventForm / Sample]
-          │
-          ▼  POST /api/plan/stream (SSE)
-  [1. Mastermind] ──► Breaks event into 4–5 tracks (gemini-3.1-flash-lite)
-          │
-          ▼
-  [2. Workhorse]  ──► Single-pass JSON: Schedule + INR Budget + Checklist
-          │           (streams "partial_draft" immediately to UI)
-          ▼
-  [3. Code Checks & Schema Validators]
-          │           Checks budget cap, min/likely/max, 10% reserve,
-          │           slot overlaps, deadlines <= event date, India rules
-          ▼
-  [4. Devil's Advocate] ──► Audits draft + code-check flags (gemini-4-hydrogen)
-          │
-          ├── Rejected (Round 1) ──► Loops issues back to Workhorse (Max 2 rounds)
-          │
-          ▼
-  [5. Quality Gate] ──► Requires DA Approved + Code Checks Passed + Schema Valid
-          │
-          ▼
-  [6. Workspace Tabs] ──► Lazy /api/* calls (Quotes, Sponsors, Murphy, Emcee, etc.)
-                          Cached in memory + Client-side PDF / ICS / CSV / PNG
-```
-
-### Security & Privacy Architecture
-- `GEMINI_API_KEY` is stored and read strictly server-side (`server/geminiClient.ts`); no keys are exposed in client bundles or UI inputs.
-- All `POST /api/*` routes validate dates, numeric bounds, enums, and payload shapes before invoking Gemini.
-- Storage reads/writes wrap `localStorage` in `try/catch` with an in-memory `Map` fallback for strict iframe environments, and JSON Library imports validate file size and object schemas before ingestion.
-
----
-
-## 7. Installation and Running Instructions
+## 5. Local Installation & Running Instructions
 
 ### Prerequisites
-- **Node.js `>= 22.0.0`** (supports native TypeScript execution via `node server.ts`)
+- **Node.js `>= 22.0.0`**
 - **npm**
-- A valid **Gemini API Key**
+- A **Gemini API Key**
 
-### Setup & Local Development
-
-1. **Clone the repository and install dependencies:**
+### Steps
+1. **Install dependencies:**
    ```bash
    npm install
    ```
-
-2. **Configure environment variables:**  
-   Copy `.env.example` to `.env` and add your Gemini API key:
-   ```env
-   GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
-   APP_URL="http://localhost:3000"
-   ```
-
-3. **Start the development server (Express + Vite middleware on port 3000):**
+2. **Configure environment variables** (see [Section 6](#6-environment-variables-setup) below).
+3. **Run the development server** (Express + Vite middleware on port `3000`):
    ```bash
    npm run dev
    ```
-   Open `http://localhost:3000` in your browser.
-
-4. **Verify TypeScript & Production Build:**
+   Open `http://localhost:3000` (or `http://localhost:3000/?selftest=1` to auto-run diagnostics).
+4. **Type-check & build for production:**
    ```bash
    npm run lint
    npm run build
    ```
-
-5. **Run in production mode:**
+5. **Start the production server:**
    ```bash
    NODE_ENV=production npm start
    ```
 
-6. **Run Built-In Self-Test Diagnostics:**  
-   Click **Run Self-Test** in the app footer (or visit `http://localhost:3000/?selftest=1`) to run all 8 automated live checks.
+---
+
+## 6. Environment Variables Setup
+
+Copy `.env.example` to `.env` in the project root:
+
+```bash
+cp .env.example .env
+```
+
+`.env.example` defines:
+
+```env
+# GEMINI_API_KEY: Required for Gemini AI API calls.
+# AI Studio automatically injects this at runtime from user secrets.
+# Users configure this via the Secrets panel in the AI Studio UI.
+GEMINI_API_KEY="MY_GEMINI_API_KEY"
+
+# APP_URL: The URL where this applet is hosted.
+# AI Studio automatically injects this at runtime with the Cloud Run service URL.
+# Used for self-referential links, OAuth callbacks, and API endpoints.
+APP_URL="MY_APP_URL"
+```
+
+Replace `"MY_GEMINI_API_KEY"` with your actual Gemini API key (kept strictly server-side in `server/geminiClient.ts`) and set `APP_URL` to `http://localhost:3000` for local runs.
 
 ---
 
-## 8. Prompts Actually Used During Development
+## 7. Live Deployment & Repository Links
 
-TeenTigada was built iteratively across a sequence of product and engineering prompts. The documented prompts and requirements used throughout development are recorded in [`PROMPTS.md`](./PROMPTS.md).
+- **Live Deployment:** [https://teentighada-repo.vercel.app/](https://teentighada-repo.vercel.app/)
+- **GitHub Repository:** `TBD — Add your connected GitHub repository URL here`
+- **Development Prompts Log:** [`PROMPTS.md`](./PROMPTS.md)
 
 ---
 
-## 9. Live Deployment URL
+## 8. Acknowledgement
 
-> **Live Deployment URL:** `TBD — Add your live deployment URL here after publishing`
-
-<!-- Example once deployed:
-- **Live App:** https://your-deployment-url.run.app
-- **Self-Test Mode:** https://your-deployment-url.run.app/?selftest=1
--->
-
+Built for **PromptWars × Syntax Squad 2026**.
