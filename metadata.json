@@ -1,0 +1,6 @@
+{
+  "name": "TeenTigada",
+  "description": "Teen tigada, kaam banaya. A three-agent AI event planner with Mastermind, Workhorse, and Devil's Advocate producing verified INR budgets, schedules, checklists, Murphy stress tests, and live-day re-planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
